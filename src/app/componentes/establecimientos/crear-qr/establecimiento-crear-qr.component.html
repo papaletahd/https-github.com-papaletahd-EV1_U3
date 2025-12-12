@@ -1,0 +1,45 @@
+<div class="container mt-4">
+  <button type="button" class="btn btn-secondary position-fixed top-0 end-0 m-3 shadow" routerLink="/establecimientos">
+    <i class="bi bi-arrow-left me-1"></i>
+    Volver
+  </button>
+
+  <div class="text-center mb-4">
+    <h2 class="title-background">Generador de QR - Crear código QR</h2>
+    <p class="text-muted">Selecciona un establecimiento, añade el número de identificador y el número de estacionamiento para generar el código QR.</p>
+  </div>
+
+  <div class="card p-3 shadow-sm mx-auto" style="max-width:800px;">
+    <div class="mb-3">
+      <label class="form-label">Establecimiento</label>
+      <select class="form-select" [(ngModel)]="selectedEstablecimiento" (ngModelChange)="onEstablecimientoChange()">
+        <option [ngValue]="null">-- Seleccionar establecimiento --</option>
+        <option *ngFor="let e of establecimientosList" [ngValue]="e">{{ e.nombre }} ({{ e['identificador'] || e._id }})</option>
+      </select>
+    </div>
+
+    <div *ngIf="selectedEstablecimiento" class="row g-2 align-items-end">
+      <div class="col-auto">
+        <label class="form-label mb-0">Inicial (prefijo)</label>
+        <div class="form-control-plaintext fs-4 fw-bold">{{ prefix || '-' }}</div>
+      </div>
+      <div class="col-auto">
+        <label class="form-label">Número (identificador)</label>
+        <input type="number" min="1" class="form-control" [(ngModel)]="numeroIdentificador" placeholder="Ej: 1" />
+      </div>
+      <div class="col-auto">
+        <label class="form-label">Estacionamiento (número)</label>
+        <input type="number" min="1" class="form-control" [(ngModel)]="estacionamientoNumero" />
+      </div>
+      <div class="col-12 mt-2">
+        <button class="btn btn-primary me-2" (click)="generarQR()" [disabled]="!puedeGenerar()">Generar QR</button>
+        <button *ngIf="qrImageUrl" class="btn btn-outline-secondary" (click)="copiarUrl()">Copiar URL</button>
+      </div>
+    </div>
+
+    <div class="mt-3" *ngIf="qrImageUrl">
+      <img [src]="qrImageUrl" alt="QR" />
+      <p class="small mt-2 text-break">URL: <a [href]="targetUrl" target="_blank">{{ targetUrl }}</a></p>
+    </div>
+  </div>
+</div>
